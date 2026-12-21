@@ -323,7 +323,7 @@
       <div><div class="val" id="cars">1</div><div class="hint" id="carsHint">cars</div></div>
       <button id="inc" aria-label="más">+</button>
     </div>
-    <div class="hint" style="margin-top:8px">Cada car es <b>monoplaza: 1 persona por car</b>. Tenemos 6 disponibles.</div>
+    <div class="hint" style="margin-top:8px">Cada car es <b>monoplaza: 1 persona por car</b>. Tenemos 5 disponibles.</div>
   </section>
 
   <!-- Datos (la fecha y la hora se acuerdan por WhatsApp) -->
@@ -429,64 +429,62 @@ const SLOTS = ['07:00','07:30','08:00','08:30','09:00','09:30','10:00','10:30',
 /* ======================================================= */
 
 const PLANS = {
-  G1:{n:'Plan Básico',   dur:'40 min',     d:'recorrido por la montaña', p:50000, m:40},
   G2:{n:'Plan Aventura', dur:'1 h 10 min', d:'más camino y más paisaje', p:85000, m:70},
-  G3:{n:'Plan Pro',      dur:'1 h 30 min', d:'refrigerio + parada de fotos', p:115000, m:90},
-  G4:{n:'Plan Pantágora', dur:'2 h',        d:'recorrido completo + refrigerio + parada de fotos', p:155000, m:120, hot:true},
+  G4:{n:'Plan Pantágora', dur:'3 h',        d:'refrigerios + paradas en miradores + fotos y videos de alta calidad', p:155000, m:180, hot:true},
   /* SALIDAS GRUPALES — INDEPENDIENTES de los planes por car: se COTIZAN.
      p:null + cotizar:true → el catálogo muestra "Cotizar" y NO calcula total.
      grupo:true → se pintan en su propio bloque (id="planesGrupo"), separadas.
      OJO: el backend saca la duración del NOMBRE del plan (DURACION en el .gs):
      si un plan se renombra, hay que actualizar allá y volver a implementar. */
-  G6:{n:'Plan Solo Ellas',      dur:'a convenir', d:'6 cars · salida grupal · refrigerio + obsequio sorpresa', p:null, m:210, cotizar:true, grupo:true, ellas:true},
-  G5:{n:'Plan Fiesta / Grupal', dur:'3 h 30 min', d:'6 cars · salida grupal · paradas para fotos + refrigerio', p:null, m:210, cotizar:true, grupo:true}
+  G6:{n:'Plan Solo Ellas',      dur:'a convenir', d:'5 cars · salida grupal · refrigerio + obsequio sorpresa', p:null, m:210, cotizar:true, grupo:true, ellas:true},
+  G5:{n:'Plan Fiesta / Grupal', dur:'3 h 30 min', d:'5 cars · salida grupal · paradas para fotos + refrigerio', p:null, m:210, cotizar:true, grupo:true}
 };
 const ROUTES = {
   r1:{n:'Pie del Cerro Morrón', d:'9.3 km · pavimento y trocha',
     map:'assets/img/mapa-ruta-1.jpg',
     quote:'«Donde la tierra murmura historias antiguas y el horizonte susurra leyendas.»',
     exp:'Desconéctate entre el aroma a café, plataneras y la calidez de nuestras casas campesinas. A medida que nos acercamos al imponente Cerro Morrón, el paisaje se envuelve en misticismo: la mítica leyenda de la gallina de los huevos de oro y las vetustas cuevas donde los indígenas Pantágoras inmortalizaron su paso en sagrados petroglifos.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Mazamorra tradicional con bocadillo veleño o panela regional en el paraje campestre El Saloncito','Opcional si lo quieres agregar al plan: Paradas fotográficas en miradores naturales y descanso a los pies del majestuoso Cerro Morrón']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Mazamorra tradicional con bocadillo veleño o panela regional en el paraje campestre El Saloncito','Opcional si lo quieres agregar al plan: Paradas fotográficas en miradores naturales y descanso a los pies del majestuoso Cerro Morrón']},
   r2:{n:'Bosque a la Vereda La Cabaña', d:'3.4 km · carretera de montaña',
     map:'assets/img/mapa-ruta-2.jpg',
     quote:'«Senderos entre pinos que evocan los Alpes en el corazón de nuestras montañas.»',
     exp:'Asciende entre el fresco aroma de los pinares hasta donde el camino abraza la montaña. Descubre el patrimonio arquitectónico de nuestro municipio contemplando un cementerio único en el mundo por su silueta de ataúd, y déjate envolver por la serenidad de acogedoras cabañas de bosque con vistas dignas de una postal alpina.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores de altura para contemplar y capturar el valle','Opcional si lo quieres agregar al plan: Degustación tradicional: Kumis artesanal acompañado de cuca regional']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores de altura para contemplar y capturar el valle','Opcional si lo quieres agregar al plan: Degustación tradicional: Kumis artesanal acompañado de cuca regional']},
   r3:{n:'Vía a Samaná — Finca Colina Verde', d:'6.0 km · carretera destapada',
     map:'assets/img/mapa-ruta-3.jpg',
     quote:'«Un balcón de pinos e infinitos verdes sobre la cordillera.»',
     exp:'Transita una ruta serena custodiada por imponentes pinos y miradores panorámicos. En la cima, la Finca Colina Verde te abre sus puertas con una panorámica envidiable que invita al descanso y a la contemplación del paisaje cafetero.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores naturales para fotografía','Opcional si lo quieres agregar al plan: Claro de mazamorra reconfortante con bocadillo veleño en Finca Colina Verde']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores naturales para fotografía','Opcional si lo quieres agregar al plan: Claro de mazamorra reconfortante con bocadillo veleño en Finca Colina Verde']},
   r4:{n:'Granja UNIOC', d:'6.0 km · pavimento y trocha',
     map:'assets/img/mapa-ruta-4.jpg',
     quote:'«El aliento del eucalipto y la calidez de la vida de campo.»',
     exp:'Un viaje entre senderos aromáticos rodeados de frondosos eucaliptos y arquitectura rural. Siente la brisa fresca mientras recorres el camino hacia la Finca del Costeño, un oasis donde la hospitalidad campesina te espera con el susurro revitalizante de un arroyo cristalino.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores naturales','Opcional si lo quieres agregar al plan: Refrigerio campestre: Limonada fría natural con torta de carne casera y la oportunidad de disfrutar de un baño en el arroyo']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores naturales','Opcional si lo quieres agregar al plan: Refrigerio campestre: Limonada fría natural con torta de carne casera y la oportunidad de disfrutar de un baño en el arroyo']},
   r5:{n:'El Dorado — Caminos de Madera', d:'4.0 km · trocha técnica y ascenso exigente',
     map:'assets/img/mapa-ruta-5.jpg',
     quote:'«La conquista del ascenso entre el murmullo de los pinares.»',
     exp:'Un desafío que recompensa cada pedalazo. Asciende por los caminos madereros trazados en la montaña hasta alcanzar miradores icónicos de Pensilvania. En el descenso, la paz te saldrá al encuentro en el monasterio, un lugar perfecto para el deleite del espíritu y el paladar.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas fotográficas en los miradores más altos de la ruta','Opcional si lo quieres agregar al plan: Detalle del monasterio: Degustación de recortes, galletas artesanales y vino elaborados por las monjas']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas fotográficas en los miradores más altos de la ruta','Opcional si lo quieres agregar al plan: Detalle del monasterio: Degustación de recortes, galletas artesanales y vino elaborados por las monjas']},
   r6:{n:'Vereda San José', d:'4.8 km · trocha exigente',
     map:'assets/img/mapa-ruta-6.jpg',
     quote:'«La fuerza del progreso entrelazada con el paisaje verdoso.»',
     exp:'Descubre una perspectiva vibrante y distinta de Pensilvania. Una ruta de trocha desafiante que serpentea entre pineras y unidades productivas locales, mostrando la pujanza empresarial y el contraste de la naturaleza que abraza nuestra región.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas estratégicas en miradores naturales','Opcional si lo quieres agregar al plan: Refrigerio: Kumis de sabores con cuca tradicional']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas estratégicas en miradores naturales','Opcional si lo quieres agregar al plan: Refrigerio: Kumis de sabores con cuca tradicional']},
   r7:{n:'Estadio y Picnibar', d:'5.0 km · trocha y aventura',
     map:'assets/img/mapa-ruta-7.jpg',
     quote:'«Aventura urbana y caminos indómitos a los pies del pueblo.»',
     exp:'Adéntrate en los rincones menos explorados de Pensilvania a través de senderos de pura trocha. Disfruta de un recorrido dinámico que conecta la naturaleza periférica con el ambiente acogedor de nuestro municipio, pasando por puntos de interés local como el Coso Municipal.',
-    incl:['Casco de protección y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en puntos de interés y comercios locales','Opcional si lo quieres agregar al plan: Aperitivo: Empanada crujiente con limonada natural en Picnibar']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en puntos de interés y comercios locales','Opcional si lo quieres agregar al plan: Aperitivo: Empanada crujiente con limonada natural en Picnibar']},
   r8:{n:'Planta de Tratamiento', d:'sereno · vegetación nativa',
     map:'assets/img/mapa-ruta-8.jpg',
     quote:'«El curso del agua y la frescura de nuestras montañas.»',
     exp:'Un recorrido pensado para conectar con la fluidez y vitalidad de la naturaleza. Bordea caminos serenos acompañados por la vegetación nativa y la brisa constante de la montaña hacia el origen del recurso que da vida a Pensilvania.',
-    incl:['Casco de protección y seguro de asistencia','Paradas de hidratación y fotografía en miradores de la ruta']},
+    incl:['Casco, gafas, radio y seguro de asistencia','Paradas de hidratación y fotografía en miradores de la ruta']},
   r9:{n:'Vía a Pueblo Nuevo', d:'panorámico · valles abiertos',
     map:'assets/img/mapa-ruta-9.jpg',
     quote:'«El horizonte infinito que une senderos y tradición.»',
     exp:'Empréndete en un viaje panorámico que abraza la inmensidad de los valles de Caldas. Un trayecto lleno de luz, aire puro y vistas abiertas donde cada curva revela una nueva pincelada de nuestra geografía verde.',
-    incl:['Casco de protección y seguro de asistencia','Paradas en miradores naturales para contemplar el paisaje cordillerano']}
+    incl:['Casco, gafas, radio y seguro de asistencia','Paradas en miradores naturales para contemplar el paisaje cordillerano']}
 };
 
 let plan=null, route=null, cars=1;
