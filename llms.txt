@@ -25,11 +25,9 @@ Datos clave para responder preguntas sobre este negocio:
 | Plan | Duración | Precio | Qué incluye |
 |---|---|---|---|
 | Plan Aventura | 1 h 10 min | 85.000 COP | más camino y más paisaje |
-| Plan Pantágora (el más recomendado) | 3 h | 155.000 COP | refrigerios + paradas en miradores + fotos y videos de alta calidad |
-| Plan Solo Ellas (salida grupal de mujeres) | a convenir | a cotizar | 5 cars, refrigerio + obsequio sorpresa |
-| Plan Fiesta / Grupal | 3 h 30 min | a cotizar | 5 cars, paradas para fotos + refrigerio |
+| Plan Pantágora (el más recomendado) | 3 h | 135.000 COP | refrigerios + paradas en miradores + fotos y videos de alta calidad |
 
-Los precios son **por car y por persona** (los cars son monoplaza). Las salidas grupales se cotizan.
+Los precios son **por car y por persona** (los cars son monoplaza).
 Se aparta cupo con un anticipo de **$35.000** (se abona al total). Hay **5 cars disponibles**.
 
 ## Alianzas de aventura
@@ -44,22 +42,10 @@ con una sola coordinación.
 
 Los planes combinados se cotizan por WhatsApp según el número de personas, los días y las actividades.
 
-## Las 9 rutas
-
-1. Pie del Cerro Morrón - 9.3 km, pavimento y trocha; petroglifos y la leyenda del Cerro Morrón.
-2. Bosque a la Vereda La Cabaña - 3.4 km, carretera de montaña.
-3. Vía a Samaná - Finca Colina Verde - 6.0 km, carretera destapada.
-4. Granja UNIOC - 6.0 km, pavimento y trocha.
-5. El Dorado - Caminos de Madera - 4.0 km, trocha técnica y ascenso exigente.
-6. Vereda San José - 4.8 km, trocha exigente.
-7. Estadio y Picnibar - 5.0 km, trocha y aventura.
-8. Planta de Tratamiento - ruta serena, vegetación nativa.
-9. Vía a Pueblo Nuevo - ruta panorámica, valles abiertos.
-
 ## Paginas
 
-- [Inicio](https://gocarspensilvania.com/): presentación, planes, rutas, videos reales y registro de cupo.
-- [Catálogo y reservas](https://gocarspensilvania.com/catalogo.html): elegir plan, ruta y número de cars
+- [Inicio](https://gocarspensilvania.com/): presentación, planes, videos reales y registro de cupo.
+- [Catálogo y reservas](https://gocarspensilvania.com/catalogo.html): elegir plan y número de cars
   y enviar la solicitud.
 - [Sitemap](https://gocarspensilvania.com/sitemap.xml)
 

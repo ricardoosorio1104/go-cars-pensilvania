@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GO CARS Pensilvania — Rutas y reservas</title>
-<meta name="description" content="Alquiler de cars 212cc 4T por las rutas turísticas de Pensilvania, Caldas. Elige tu plan, la ruta y cuántos cars quieres, y envíanos la solicitud por WhatsApp. Casco y seguro incluidos.">
+<title>GO CARS Pensilvania — Planes y reservas</title>
+<meta name="description" content="Alquiler de cars 212cc 4T por los caminos de montaña de Pensilvania, Caldas. Elige tu plan y cuántos cars quieres, y envíanos la solicitud por WhatsApp. Incluye casco, gafas, radio y seguro.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GO CARS Pensilvania">
 <meta property="og:title" content="GO CARS Pensilvania — Siente la montaña, vive la ruta">
-<meta property="og:description" content="Cars 212cc 4T por las rutas turísticas de Pensilvania, Caldas. Planes con refrigerio, mazamorra y paradas en miradores. Reserva en línea.">
+<meta property="og:description" content="Cars 212cc 4T por los caminos de montaña de Pensilvania, Caldas. Plan Aventura y Plan Pantágora con refrigerios, miradores y fotos. Reserva en línea.">
 <meta property="og:image" content="https://gocarspensilvania.com/assets/img/banner-marca.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gocarspensilvania.com/catalogo.html">
@@ -51,7 +51,7 @@
 
   /* Cards / selection */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-  #routes.grid .opt:last-child:nth-child(odd){grid-column:1 / -1}
+  #routes{display:none}
   .opt{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;
     background:var(--white);cursor:pointer;transition:.15s;position:relative;min-height:118px}
   .opt:active{transform:scale(.98)}
@@ -224,6 +224,9 @@
   .btn-cancel{width:100%;background:transparent;color:var(--charcoal);border:1.5px solid var(--line);border-radius:14px;padding:11px;margin-top:9px;
     font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:1px;font-size:13px;cursor:pointer}
   .btn-cancel:hover{border-color:var(--coffee);color:var(--coffee)}
+.datos-nota{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.datos-nota span{flex:1 1 145px;background:#fff;border:1px solid rgba(30,35,39,.12);border-radius:12px;padding:9px 11px;font-size:12.5px;color:rgba(30,35,39,.72);text-align:center;line-height:1.35}
+.datos-nota b{font-family:'Oswald',sans-serif;font-weight:600;color:var(--green)}
 </style>
 <script type="application/ld+json">
 {
@@ -256,7 +259,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Catálogo de rutas y planes",
+     "name": "Catálogo de planes",
      "item": "https://gocarspensilvania.com/catalogo.html"
     }
    ]
@@ -275,7 +278,7 @@
    "offers": {
     "@type": "Offer",
     "priceCurrency": "COP",
-    "price": "50000",
+    "price": "85000",
     "url": "https://gocarspensilvania.com/catalogo.html"
    }
   }
@@ -296,7 +299,13 @@
 <div class="wrap">
 
   <div class="intro">
-    Planea tu día: elige tu plan ideal, la ruta que te llame y cuántos están en tu grupo. Al enviar nos llega todo por WhatsApp y ahí acordamos la fecha y la hora. 🏁
+    Planea tu día: elige tu plan ideal y cuántos están en tu grupo. Al enviar nos llega todo por WhatsApp y ahí acordamos la fecha y la hora. 🏁
+  </div>
+
+  <div class="datos-nota">
+    <span><b>5</b> cars disponibles</span>
+    <span>Separa cupo con <b>$35.000</b></span>
+    <span>Los planes incluyen <b>casco, gafas, radio y seguro</b></span>
   </div>
 
   <!-- Plan -->
@@ -304,20 +313,11 @@
     <h3 class="sec-title"><span class="n">1</span> ¿Qué te interesa?</h3>
     <div class="grid" id="plans"></div>
 
-    <h4 style="font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:15px;letter-spacing:.4px;color:var(--coffee);margin:24px 0 4px;">Salidas grupales · cotizar</h4>
-    <p style="font-size:12.5px;color:rgba(30,35,39,.6);margin:0 0 12px;line-height:1.5;">Planes independientes para grupos. Se cotizan según el tamaño del grupo y la fecha.</p>
-    <div class="grid" id="planesGrupo"></div>
-  </section>
-
-  <!-- Ruta -->
-  <section>
-    <h3 class="sec-title"><span class="n">2</span> Tu ruta favorita</h3>
-    <div class="grid" id="routes"></div>
   </section>
 
   <!-- Cars -->
   <section>
-    <h3 class="sec-title"><span class="n">3</span> ¿Cuántos cars?</h3>
+    <h3 class="sec-title"><span class="n">2</span> ¿Cuántos cars?</h3>
     <div class="stepper">
       <button id="dec" aria-label="menos">−</button>
       <div><div class="val" id="cars">1</div><div class="hint" id="carsHint">cars</div></div>
@@ -328,7 +328,7 @@
 
   <!-- Datos (la fecha y la hora se acuerdan por WhatsApp) -->
   <section>
-    <h3 class="sec-title"><span class="n">4</span> Tus datos</h3>
+    <h3 class="sec-title"><span class="n">3</span> Tus datos</h3>
     <div class="field"><label>Tu nombre</label><input type="text" id="nombre" placeholder="Nombre y apellido"></div>
     <div class="field"><label>Tu WhatsApp</label><input type="tel" id="telefono" placeholder="310 000 0000"></div>
     <div class="hint" style="margin-top:10px;color:rgba(30,35,39,.6);font-size:12.5px">
@@ -341,7 +341,7 @@
   <!-- Asesoría -->
   <div class="help-sec">
     <div class="h-title">¿No sabes cuál elegir? 🤔</div>
-    <div class="h-sub">Es normal con tantos planes y rutas. Escríbenos y te damos una <b>asesoría gratuita</b> para armar tu plan ideal.</div>
+    <div class="h-sub">Es normal dudar. Escríbenos y te damos una <b>asesoría gratuita</b> para armar tu plan ideal.</div>
     <button class="btn-help" id="helpBtn">
       <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 0-8.5 15.4L2 22l4.8-1.4A10 10 0 1 0 12 2Z" fill="#fff"/><path d="M8 9.5 11 13l4-4" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Quiero una llamada de asesoría
@@ -363,40 +363,6 @@
 </div>
 
 <div class="toast" id="toast"></div>
-
-<!-- ===== Ficha de detalle de la ruta ===== -->
-<div class="overlay" id="overlay">
-  <div class="sheet" id="sheet">
-    <div class="sheet-head">
-      <button class="close" id="sheetClose" aria-label="cerrar">✕</button>
-      <div class="kicker" id="detKicker">Ruta</div>
-      <h3 id="detTitle"></h3>
-      <div class="quote" id="detQuote"></div>
-      <div class="stats" id="detStats"></div>
-    </div>
-    <div class="sheet-body">
-      <div class="map-block" id="detMapBlock" style="display:none">
-        <div class="sec-label">Mapa del recorrido</div>
-        <img id="detMap" alt="">
-        <div class="map-note">Trazado de referencia. El guía ajusta paradas y tiempos según el clima y el grupo. 🏁</div>
-      </div>
-      <div class="sec-label">La experiencia</div>
-      <div class="exp" id="detExp"></div>
-      <div class="incl">
-        <div class="sec-label">Qué incluye</div>
-        <ul id="detIncl"></ul>
-      </div>
-      <div class="incl opt-block" id="optBlock" style="display:none">
-        <div class="sec-label opt-label">Opcional ✦</div>
-        <ul id="detOpt"></ul>
-      </div>
-    </div>
-    <div class="sheet-actions">
-      <button class="btn-cta" id="detChoose">Elegir esta ruta</button>
-      <button class="btn-back" id="detBack">← Volver y elegir otra</button>
-    </div>
-  </div>
-</div>
 
 <!-- ===== Formulario de asesoría (nombre + contacto) ===== -->
 <div class="adv-overlay" id="advOverlay">
@@ -421,7 +387,7 @@
 /* ================= CONFIG (edita aquí) ================= */
 const WHATSAPP_NUMBER = '573152205659';   // ⚠️ Tu número: 57 + sin espacios
 const API_URL = 'https://script.google.com/macros/s/AKfycbzJ7i6Rq-__fSYs51kKacG6XB20YEzaTbsUVZ5fWOkMxn35Th-sdsLYRqewOjLTSlWT7A/exec';
-const CAPACIDAD = 6;                      // cars disponibles (flota)
+const CAPACIDAD = 5;                      // cars disponibles (flota)
 const SLOTS = ['07:00','07:30','08:00','08:30','09:00','09:30','10:00','10:30',
                '11:00','11:30','12:00','12:30',
                '14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30',
@@ -430,69 +396,19 @@ const SLOTS = ['07:00','07:30','08:00','08:30','09:00','09:30','10:00','10:30',
 
 const PLANS = {
   G2:{n:'Plan Aventura', dur:'1 h 10 min', d:'más camino y más paisaje', p:85000, m:70},
-  G4:{n:'Plan Pantágora', dur:'3 h',        d:'refrigerios + paradas en miradores + fotos y videos de alta calidad', p:155000, m:180, hot:true},
-  /* SALIDAS GRUPALES — INDEPENDIENTES de los planes por car: se COTIZAN.
-     p:null + cotizar:true → el catálogo muestra "Cotizar" y NO calcula total.
-     grupo:true → se pintan en su propio bloque (id="planesGrupo"), separadas.
-     OJO: el backend saca la duración del NOMBRE del plan (DURACION en el .gs):
-     si un plan se renombra, hay que actualizar allá y volver a implementar. */
-  G6:{n:'Plan Solo Ellas',      dur:'a convenir', d:'5 cars · salida grupal · refrigerio + obsequio sorpresa', p:null, m:210, cotizar:true, grupo:true, ellas:true},
-  G5:{n:'Plan Fiesta / Grupal', dur:'3 h 30 min', d:'5 cars · salida grupal · paradas para fotos + refrigerio', p:null, m:210, cotizar:true, grupo:true}
+  /* OJO: el backend saca la duración y el precio del NOMBRE del plan (DURACION y
+     PRECIOS en el .gs): si un plan se renombra o cambia de tiempo, actualizar allá
+     y volver a implementar el Apps Script. */
+  G4:{n:'Plan Pantágora', dur:'3 h', d:'refrigerios + paradas en miradores + fotos y videos de alta calidad', p:135000, m:180, hot:true}
 };
-const ROUTES = {
-  r1:{n:'Pie del Cerro Morrón', d:'9.3 km · pavimento y trocha',
-    map:'assets/img/mapa-ruta-1.jpg',
-    quote:'«Donde la tierra murmura historias antiguas y el horizonte susurra leyendas.»',
-    exp:'Desconéctate entre el aroma a café, plataneras y la calidez de nuestras casas campesinas. A medida que nos acercamos al imponente Cerro Morrón, el paisaje se envuelve en misticismo: la mítica leyenda de la gallina de los huevos de oro y las vetustas cuevas donde los indígenas Pantágoras inmortalizaron su paso en sagrados petroglifos.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Mazamorra tradicional con bocadillo veleño o panela regional en el paraje campestre El Saloncito','Opcional si lo quieres agregar al plan: Paradas fotográficas en miradores naturales y descanso a los pies del majestuoso Cerro Morrón']},
-  r2:{n:'Bosque a la Vereda La Cabaña', d:'3.4 km · carretera de montaña',
-    map:'assets/img/mapa-ruta-2.jpg',
-    quote:'«Senderos entre pinos que evocan los Alpes en el corazón de nuestras montañas.»',
-    exp:'Asciende entre el fresco aroma de los pinares hasta donde el camino abraza la montaña. Descubre el patrimonio arquitectónico de nuestro municipio contemplando un cementerio único en el mundo por su silueta de ataúd, y déjate envolver por la serenidad de acogedoras cabañas de bosque con vistas dignas de una postal alpina.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores de altura para contemplar y capturar el valle','Opcional si lo quieres agregar al plan: Degustación tradicional: Kumis artesanal acompañado de cuca regional']},
-  r3:{n:'Vía a Samaná — Finca Colina Verde', d:'6.0 km · carretera destapada',
-    map:'assets/img/mapa-ruta-3.jpg',
-    quote:'«Un balcón de pinos e infinitos verdes sobre la cordillera.»',
-    exp:'Transita una ruta serena custodiada por imponentes pinos y miradores panorámicos. En la cima, la Finca Colina Verde te abre sus puertas con una panorámica envidiable que invita al descanso y a la contemplación del paisaje cafetero.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores naturales para fotografía','Opcional si lo quieres agregar al plan: Claro de mazamorra reconfortante con bocadillo veleño en Finca Colina Verde']},
-  r4:{n:'Granja UNIOC', d:'6.0 km · pavimento y trocha',
-    map:'assets/img/mapa-ruta-4.jpg',
-    quote:'«El aliento del eucalipto y la calidez de la vida de campo.»',
-    exp:'Un viaje entre senderos aromáticos rodeados de frondosos eucaliptos y arquitectura rural. Siente la brisa fresca mientras recorres el camino hacia la Finca del Costeño, un oasis donde la hospitalidad campesina te espera con el susurro revitalizante de un arroyo cristalino.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en miradores naturales','Opcional si lo quieres agregar al plan: Refrigerio campestre: Limonada fría natural con torta de carne casera y la oportunidad de disfrutar de un baño en el arroyo']},
-  r5:{n:'El Dorado — Caminos de Madera', d:'4.0 km · trocha técnica y ascenso exigente',
-    map:'assets/img/mapa-ruta-5.jpg',
-    quote:'«La conquista del ascenso entre el murmullo de los pinares.»',
-    exp:'Un desafío que recompensa cada pedalazo. Asciende por los caminos madereros trazados en la montaña hasta alcanzar miradores icónicos de Pensilvania. En el descenso, la paz te saldrá al encuentro en el monasterio, un lugar perfecto para el deleite del espíritu y el paladar.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas fotográficas en los miradores más altos de la ruta','Opcional si lo quieres agregar al plan: Detalle del monasterio: Degustación de recortes, galletas artesanales y vino elaborados por las monjas']},
-  r6:{n:'Vereda San José', d:'4.8 km · trocha exigente',
-    map:'assets/img/mapa-ruta-6.jpg',
-    quote:'«La fuerza del progreso entrelazada con el paisaje verdoso.»',
-    exp:'Descubre una perspectiva vibrante y distinta de Pensilvania. Una ruta de trocha desafiante que serpentea entre pineras y unidades productivas locales, mostrando la pujanza empresarial y el contraste de la naturaleza que abraza nuestra región.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas estratégicas en miradores naturales','Opcional si lo quieres agregar al plan: Refrigerio: Kumis de sabores con cuca tradicional']},
-  r7:{n:'Estadio y Picnibar', d:'5.0 km · trocha y aventura',
-    map:'assets/img/mapa-ruta-7.jpg',
-    quote:'«Aventura urbana y caminos indómitos a los pies del pueblo.»',
-    exp:'Adéntrate en los rincones menos explorados de Pensilvania a través de senderos de pura trocha. Disfruta de un recorrido dinámico que conecta la naturaleza periférica con el ambiente acogedor de nuestro municipio, pasando por puntos de interés local como el Coso Municipal.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Opcional si lo quieres agregar al plan: Paradas en puntos de interés y comercios locales','Opcional si lo quieres agregar al plan: Aperitivo: Empanada crujiente con limonada natural en Picnibar']},
-  r8:{n:'Planta de Tratamiento', d:'sereno · vegetación nativa',
-    map:'assets/img/mapa-ruta-8.jpg',
-    quote:'«El curso del agua y la frescura de nuestras montañas.»',
-    exp:'Un recorrido pensado para conectar con la fluidez y vitalidad de la naturaleza. Bordea caminos serenos acompañados por la vegetación nativa y la brisa constante de la montaña hacia el origen del recurso que da vida a Pensilvania.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Paradas de hidratación y fotografía en miradores de la ruta']},
-  r9:{n:'Vía a Pueblo Nuevo', d:'panorámico · valles abiertos',
-    map:'assets/img/mapa-ruta-9.jpg',
-    quote:'«El horizonte infinito que une senderos y tradición.»',
-    exp:'Empréndete en un viaje panorámico que abraza la inmensidad de los valles de Caldas. Un trayecto lleno de luz, aire puro y vistas abiertas donde cada curva revela una nueva pincelada de nuestra geografía verde.',
-    incl:['Casco, gafas, radio y seguro de asistencia','Paradas en miradores naturales para contemplar el paisaje cordillerano']}
-};
+
 
 let plan=null, route=null, cars=1;
 const $=s=>document.querySelector(s);
 const fmt=n=>'$'+n.toLocaleString('es-CO');
 
 function renderPlans(){
-  $('#plans').innerHTML=''; $('#planesGrupo').innerHTML='';
+  $('#plans').innerHTML='';
   for(const [k,v] of Object.entries(PLANS)){
     const el=document.createElement('div');
     el.className='opt'+(plan===k?' on':''); el.dataset.k=k;
@@ -500,8 +416,7 @@ function renderPlans(){
                  `<div class="dur"><b>${v.dur}</b>${/convenir/i.test(v.dur)?'':'<span>de recorrido</span>'}</div>`+
                  `<div class="t">${v.n}</div><div class="d">${v.d}</div><div class="p">${v.cotizar?'Cotizar':fmt(v.p)}${v.cotizar?'<small>te lo cotizamos por WhatsApp</small>':(v.u?`<small>por ${v.u}</small>`:'<small>por car · 1 persona</small>')}</div>`;
     el.onclick=()=>{plan=k;aplicarPlanGrupal();renderPlans();check();refrescarDisponibilidad();};
-    // Los grupales van a su propio bloque: quedan INDEPENDIENTES de los planes por car.
-    (v.grupo ? $('#planesGrupo') : $('#plans')).appendChild(el);
+    $('#plans').appendChild(el);
   }
 }
 /* Las SALIDAS GRUPALES no tienen precio por car: son "Cotizar" (p:null + cotizar:true),
@@ -518,21 +433,7 @@ function aplicarPlanGrupal(){
   const h=document.getElementById('carsHint');
   if(h) h.textContent=g?'incluidos':'cars';
 }
-function renderRoutes(){
-  $('#routes').innerHTML='';
-  for(const [k,v] of Object.entries(ROUTES)){
-    const el=document.createElement('div');
-    el.className='opt'+(route===k?' on':''); el.dataset.k=k;
-    el.innerHTML=(v.map?`<img class="rmap" src="${v.map}" alt="Mapa del recorrido: ${v.n}">`:'')+
-      `<div class="t">${v.n}</div><div class="d">${v.d}</div>`+
-      `<div class="hint-route">Ver detalles${v.map?' y mapa':''} · tocar</div>`;
-    el.onclick=()=>openRoute(k);
-    $('#routes').appendChild(el);
-  }
-}
 
-// ── Ficha de detalle de la ruta ──
-let currentRoute=null;
 
 /* ================== CAPAS INTERNAS Y EL BOTÓN ATRÁS ==================
    La ficha de ruta y el modal de asesoría son capas DENTRO del catálogo: si el
@@ -543,8 +444,7 @@ let currentRoute=null;
    cierra desde la propia interfaz (✕, "Volver y elegir otra", Escape) se descuenta
    esa entrada con history.back(), para que el historial no se ensucie. */
 const CAPAS = [
-  {id:'advOverlay', cls:'show'},   // modal de asesoría (encima de todo)
-  {id:'overlay',    cls:'show'}    // ficha de detalle de la ruta
+  {id:'advOverlay', cls:'show'}    // modal de asesoría
 ];
 const capaDef = id => CAPAS.find(c => c.id === id);
 const capaOn  = id => { const c = capaDef(id); return !!c && document.getElementById(c.id).classList.contains(c.cls); };
@@ -552,7 +452,6 @@ const capaTop = () => CAPAS.filter(c => capaOn(c.id))[0] || null;
 function capaCerrarDOM(id){
   const c = capaDef(id); if (!c) return;
   document.getElementById(c.id).classList.remove(c.cls);
-  if (id === 'overlay') currentRoute = null;   // la ficha deja de estar abierta
   document.body.style.overflow = '';           // devuelve el scroll
 }
 let capasGC = 0, popsPropios = 0;
@@ -569,37 +468,6 @@ window.addEventListener('popstate', ()=>{
   const c = capaTop();
   if (c && capasGC > 0){ capasGC--; capaCerrarDOM(c.id); }
 });
-
-function openRoute(k){
-  currentRoute=k; const v=ROUTES[k];
-  $('#detKicker').textContent='Ruta';
-  $('#detTitle').textContent=v.n;
-  $('#detQuote').textContent=v.quote||'';
-  // Mapa del recorrido (solo si la ruta tiene captura del trayecto)
-  const mb=$('#detMapBlock'), mi=$('#detMap');
-  if(v.map){ mi.src=v.map; mi.alt='Mapa del recorrido: '+v.n; mb.style.display=''; }
-  else { mi.removeAttribute('src'); mi.alt=''; mb.style.display='none'; }
-  $('#detStats').innerHTML=`<span class="chip">${v.d}</span><span class="chip">Seguro + casco incluido</span>`;
-  $('#detExp').textContent=v.exp||'';
-  // Qué incluye = solo el primero (casco + seguro). Opcional = el resto.
-  $('#detIncl').innerHTML=(v.incl[0]?`<li>${v.incl[0]}</li>`:'');
-  const opts=v.incl.slice(1).map(x=>x.replace(/^Opcional si lo quieres agregar al plan:\s*/i,'').replace(/^si lo agrega al plan:\s*/i,''));
-  if(opts.length){ $('#detOpt').innerHTML=opts.map(i=>`<li>${i}</li>`).join(''); $('#optBlock').style.display=''; }
-  else { $('#detOpt').innerHTML=''; $('#optBlock').style.display='none'; }
-  const yaFicha = capaOn('overlay');    // hay que preguntarlo ANTES de abrir la capa
-  document.body.style.overflow='hidden';
-  $('#overlay').classList.add('show');
-  if (!yaFicha) capaPush();             // el "atrás" cierra la ficha y devuelve al catálogo
-}
-function closeRoute(){ capaCerrar('overlay'); }
-$('#sheetClose').onclick=()=>closeRoute();
-$('#detBack').onclick=()=>closeRoute();
-$('#detChoose').onclick=()=>{
-  if(currentRoute){ route=currentRoute; renderRoutes(); check(); }
-  closeRoute();
-  refrescarDisponibilidad();
-  toast('Ruta seleccionada: '+ROUTES[route].n);
-};
 
 // Abre WhatsApp. En móviles, abrir una ventana DESPUÉS de una espera (async) suele
 // ser bloqueado: por eso se puede pasar una ventana ya pre-abierta (waWin).
@@ -627,11 +495,11 @@ $('#advSend').onclick=()=>{
 `🤝 *Solicitud de asesoría* — GO CARS Pensilvania\n\n`+
 `👤 *Nombre:* ${nombre}\n`+
 `📞 *WhatsApp:* ${tel}\n\n`+
-`Me gustaría *una asesoría* para elegir mi plan y ruta ideal. 🏔️`;
+`Me gustaría *una asesoría* para elegir mi plan ideal. 🏔️`;
   capaCerrar('advOverlay');
   openWhatsApp(msg);
 };
-function check(){ $('#send').disabled=!(plan&&route); }
+function check(){ $('#send').disabled=!plan; }
 
 /* ==================== DISPONIBILIDAD / RESERVAS ==================== */
 let hora=null, slotsData=null;
@@ -802,7 +670,7 @@ function loadSlots(intento){
   if(!API_URL){ renderSlots(); return; }
   // La disponibilidad depende del plan (duración) y de la ruta (guía único)
   const dur  = plan ? PLANS[plan].m : 45;
-  const ruta = route ? ROUTES[route].n : '';
+  const ruta = '';      // ya no hay rutas: la agenda no filtra por ruta
   $('#slotsWrap').innerHTML='<div class="slot-loading">Cargando horas disponibles… ⏳'+
     (intento>0?'<br><span style="font-size:11px">reintentando… (intento '+(intento+1)+' de 4)</span>':'')+'</div>';
   pedir({action:'slots',fecha:fecha,dur:dur,ruta:ruta}, function(data){
@@ -835,12 +703,11 @@ $('#dec').onclick=()=>{if(planEsGrupal())return;if(cars>1){cars--;$('#cars').tex
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 
 $('#send').onclick=()=>{
-  if(!plan||!route){toast('Elige plan y ruta primero');return;}
+  if(!plan){toast('Elige un plan primero');return;}
   const p=PLANS[plan];
   const nombre=$('#nombre').value.trim(), tel=$('#telefono').value.trim();
   // Las salidas grupales (Cotizar) no tienen precio fijo: se cotizan por WhatsApp.
   const total = p.cotizar ? null : p.p*cars;
-  // "a convenir" (Plan Solo Ellas) se lee mejor como frase que como duración suelta.
   const durTxt = /convenir/i.test(p.dur) ? 'duración a convenir' : p.dur+' de recorrido';
 
   /* La agenda es MANUAL: aquí NO se elige fecha ni hora. El mensaje llega al WhatsApp
@@ -848,7 +715,6 @@ $('#send').onclick=()=>{
   const msg=
 `🏁 *Solicitud — GO CARS Pensilvania*\n\n`+
 `*Plan:* ${p.n} · ${durTxt} (${p.d})\n`+
-`*Ruta:* ${ROUTES[route].n}\n`+
 `*Cars (1 persona por car):* ${cars}\n`+
 `*Total:* ${p.cotizar?'Cotizar con ustedes':fmt(total)+(cars>1?` (${fmt(p.p)} × ${cars})`:'')}\n\n`+
 `¿Qué fechas y horas tienen disponibles?\n\n`+
@@ -860,23 +726,22 @@ $('#send').onclick=()=>{
 };
 
 /* Si llegas desde la sección "Planes y precios" del sitio, el plan viene elegido.
-   Enlaces válidos: catalogo.html?plan=G3   y opcionalmente   &ruta=r5 */
+   Enlace válido: catalogo.html?plan=G2 (Aventura) o G4 (Pantágora) */
 (function(){
   try{
     const qs = new URLSearchParams(location.search);
-    const p = qs.get('plan'), r = qs.get('ruta');
+    const p = qs.get('plan');
     if(p && PLANS[p]) plan = p;
-    if(r && ROUTES[r]) route = r;
   }catch(e){}
 })();
 
 // Si el plan llegó preseleccionado por la URL (?plan=G5), aplicamos su regla de cars
 aplicarPlanGrupal();
-renderPlans();renderRoutes();check();
+renderPlans();check();
 
 /* Confirmación breve cuando el plan llegó preseleccionado desde el sitio */
 if(plan){
-  setTimeout(function(){ toast('Plan elegido: ' + PLANS[plan].n + ' · ahora elige tu ruta'); }, 600);
+  setTimeout(function(){ toast('Plan elegido: ' + PLANS[plan].n + ' · ahora elige cuántos cars'); }, 600);
 }
 
 /* Sin agenda automática: el catálogo solo arma la solicitud y la manda a WhatsApp. */
